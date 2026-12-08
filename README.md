@@ -9,7 +9,7 @@ One Cloudflare Worker serves the front end (`public/`), the JSON API (`/api/*`),
 | Front end and admin panel | Workers static assets | `ASSETS` |
 | Creators, facts, sources, SEBI registry, suggestions, corrections, glossary, admins, audit log | D1 | `DB` |
 | Cached public lookups, admin sessions, import progress | KV | `CACHE` |
-| Correction screenshots, weekly backups | R2 | `UPLOADS` |
+| Correction screenshots, weekly backups (optional until R2 is enabled) | R2 | `UPLOADS` |
 | Optional jargon explanations in Check a post | Workers AI | `AI` |
 | Bot checks on forms | Turnstile | `TURNSTILE_SECRET` secret |
 | Rate limits | Rate Limiting bindings | `RL_READ`, `RL_WRITE`, `RL_AI`, `RL_LOGIN` |
@@ -51,10 +51,14 @@ npx wrangler secret put TURNSTILE_SECRET        # from Cloudflare dashboard > Tu
 npx wrangler secret put IP_HASH_SALT            # any long random string
 # set TURNSTILE_SITE_KEY and CONTACT_EMAIL in wrangler.jsonc vars
 npx wrangler deploy
-npm run admin:create -- you@example.com "Your Name" --remote
 ```
 
+First admin: open `/admin/` on the live site. While no admin exists it shows a one-time setup form that needs the setup code stored (as a hash) in the `settings` table. Or run `npm run admin:create -- you@example.com "Your Name" --remote`.
+
 Optional:
+
+- Turn on R2: enable it in the Cloudflare dashboard, uncomment `r2_buckets` in `wrangler.jsonc` and redeploy. Until then the screenshot field is hidden and weekly JSON backups are skipped (D1 Time Travel still covers restores).
+- Turnstile: until `TURNSTILE_SITE_KEY` and the `TURNSTILE_SECRET` secret are set, the forms use Cloudflare's always-pass test keys, so only rate limits protect them.
 
 - Turn on Workers AI explanations: set `AI_ENABLED` to `"true"`.
 - Cookie-free analytics: enable Web Analytics in the Cloudflare dashboard and paste the beacon snippet at the bottom of `public/index.html`.

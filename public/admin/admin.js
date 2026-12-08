@@ -275,5 +275,27 @@ ${me.role === 'admin' ? `<form class="glass formcard" id="tf"><h3>Add a moderato
   }
 
   addEventListener('hashchange', render);
-  fetch('/api/admin/me', { credentials: 'same-origin' }).then((r) => (r.ok ? boot() : showLogin()));
+  function showSetup() {
+    app.innerHTML = `<form class="glass formcard login" id="suf"><h2>Set up the first admin</h2><p class="note">Use the one-time setup code you were given. It stops working once this account exists.</p>
+<label class="field"><span>Setup code</span><input name="code" required autocomplete="off"></label>
+<label class="field"><span>Your name</span><input name="name" required maxlength="100"></label>
+<label class="field"><span>Email</span><input name="email" type="email" required autocomplete="username"></label>
+<label class="field"><span>Password (12+ characters)</span><input name="password" type="password" minlength="12" required autocomplete="new-password"></label>
+<button class="btn" type="submit">Create admin account</button><div id="sus" class="status" role="status"></div></form>`;
+    document.getElementById('suf').onsubmit = async (e) => {
+      e.preventDefault();
+      const body = Object.fromEntries(new FormData(e.target));
+      try {
+        await api('/setup', { method: 'POST', body });
+        await api('/login', { method: 'POST', body: { email: body.email, password: body.password } });
+        await boot();
+      } catch (err) { flash(document.getElementById('sus'), err.message); }
+    };
+  }
+
+  fetch('/api/admin/me', { credentials: 'same-origin' }).then(async (r) => {
+    if (r.ok) return boot();
+    const s = await fetch('/api/admin/setup-status').then((x) => x.json()).catch(() => ({}));
+    return s.needsSetup ? showSetup() : showLogin();
+  });
 })();

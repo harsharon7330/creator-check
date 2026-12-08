@@ -17,14 +17,20 @@ async function limited(c: Context<AppEnv>, rl: RateLimit, scope: string): Promis
   return !success;
 }
 
+// Cloudflare's published always-pass test keys. Used only until real Turnstile keys are configured.
+const TEST_SITE_KEY = '1x00000000000000000000AA';
+const TEST_SECRET = '1x0000000000000000000000000000000AA';
+
 async function human(c: Context<AppEnv>, token: unknown): Promise<boolean> {
-  return verifyTurnstile(c.env.TURNSTILE_SECRET, token, c.req.header('CF-Connecting-IP') ?? null);
+  const secret = c.env.TURNSTILE_SECRET || (c.env.TURNSTILE_SITE_KEY === TEST_SITE_KEY ? TEST_SECRET : undefined);
+  return verifyTurnstile(secret, token, c.req.header('CF-Connecting-IP') ?? null);
 }
 
 pub.get('/config', (c) =>
   c.json({
     turnstileSiteKey: c.env.TURNSTILE_SITE_KEY,
     aiEnabled: c.env.AI_ENABLED === 'true' && !!c.env.AI,
+    uploadsEnabled: !!c.env.UPLOADS,
     contactEmail: c.env.CONTACT_EMAIL,
   }),
 );
@@ -174,7 +180,7 @@ pub.post('/corrections', async (c) => {
 
   let uploadKey: string | null = null;
   const file = form.get('screenshot');
-  if (file && typeof file === 'object' && (file as File).size > 0) {
+  if (file && typeof file === 'object' && (file as File).size > 0 && c.env.UPLOADS) {
     const f = file as File;
     const ext = IMAGE_TYPES[f.type];
     if (!ext) return c.json({ error: 'Screenshots must be PNG, JPG or WebP.' }, 400);

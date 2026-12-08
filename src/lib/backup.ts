@@ -1,7 +1,8 @@
 const TABLES = ['creators', 'creator_handles', 'sources', 'facts', 'glossary', 'suggestions', 'corrections', 'admins', 'audit_log'];
 
 /** Weekly JSON export of the core tables into R2 (D1 Time Travel covers point-in-time restores). */
-export async function weeklyBackup(env: { DB: D1Database; UPLOADS: R2Bucket }): Promise<string> {
+export async function weeklyBackup(env: { DB: D1Database; UPLOADS?: R2Bucket }): Promise<string> {
+  if (!env.UPLOADS) return 'skipped: R2 not configured';
   const out: Record<string, unknown[]> = {};
   for (const t of TABLES) {
     const rows = (await env.DB.prepare(`SELECT * FROM ${t}`).all()).results;
@@ -20,7 +21,8 @@ export async function weeklyBackup(env: { DB: D1Database; UPLOADS: R2Bucket }): 
 }
 
 /** Delete correction screenshots 90 days after the report was closed (as promised in the privacy notice). */
-export async function purgeOldUploads(env: { DB: D1Database; UPLOADS: R2Bucket }): Promise<number> {
+export async function purgeOldUploads(env: { DB: D1Database; UPLOADS?: R2Bucket }): Promise<number> {
+  if (!env.UPLOADS) return 0;
   const rows = (
     await env.DB.prepare(
       `SELECT id, upload_key FROM corrections WHERE upload_key IS NOT NULL AND status IN ('resolved','rejected') AND reviewed_at < datetime('now', '-90 days')`,

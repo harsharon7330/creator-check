@@ -6,7 +6,7 @@ import { createSession, destroySession, hashPassword, readSession, SESSION_COOKI
 import { bumpCache } from '../lib/cache';
 import { loadCreator } from '../lib/creators';
 import { runSebiImportSlice } from '../lib/sebi';
-import { clampText, clientKey, isHttpUrl, isIsoDate, normalizeName, slugify } from '../lib/util';
+import { clampText, clientKey, isHttpUrl, isIsoDate, normalizeName, sha256Hex, slugify } from '../lib/util';
 
 const admin = new Hono<AppEnv>();
 const bad = (c: Context<AppEnv>, msg: string, status: 400 | 403 | 404 | 409 = 400) => c.json({ error: msg }, status);
@@ -19,6 +19,34 @@ admin.use('*', async (c, next) => {
     if (origin && new URL(origin).host !== new URL(c.req.url).host) return bad(c, 'Cross-origin request blocked', 403);
   }
   await next();
+});
+
+// First-run setup: only works while there are no admins, and needs the one-time setup code.
+admin.get('/setup-status', async (c) => {
+  const n = await c.env.DB.prepare(`SELECT COUNT(*) AS n FROM admins`).first<{ n: number }>();
+  return c.json({ needsSetup: (n?.n ?? 0) === 0 });
+});
+
+admin.post('/setup', async (c) => {
+  const key = await clientKey(c.req.raw, c.env.IP_HASH_SALT);
+  if (!(await c.env.RL_LOGIN.limit({ key: `login:${key}` })).success) return c.json({ error: 'Too many attempts. Wait a minute.' }, 429);
+  const n = await c.env.DB.prepare(`SELECT COUNT(*) AS n FROM admins`).first<{ n: number }>();
+  if ((n?.n ?? 0) > 0) return bad(c, 'Setup is already done. Sign in instead.', 409);
+  const b = await c.req.json<any>().catch(() => ({}));
+  const row = await c.env.DB.prepare(`SELECT value FROM settings WHERE key = 'setup_code_hash'`).first<{ value: string }>();
+  if (!row || typeof b.code !== 'string' || (await sha256Hex(b.code.trim())) !== row.value) return bad(c, 'That setup code is not right.', 403);
+  const email = clampText(b.email, 200).toLowerCase();
+  const name = clampText(b.name, 100);
+  const password = typeof b.password === 'string' ? b.password : '';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !name) return bad(c, 'Add your name and a valid email.');
+  if (password.length < 12) return bad(c, 'Use a password of at least 12 characters.');
+  const r = await c.env.DB.prepare(`INSERT INTO admins (email, name, password_hash, role) VALUES (?1, ?2, ?3, 'admin') RETURNING id`)
+    .bind(email, name, await hashPassword(password)).first<{ id: number }>();
+  await c.env.DB.batch([
+    c.env.DB.prepare(`DELETE FROM settings WHERE key = 'setup_code_hash'`),
+    audit(c.env.DB, r!.id, 'setup', 'admin', r!.id, null, { email, name, role: 'admin' }),
+  ]);
+  return c.json({ ok: true }, 201);
 });
 
 admin.post('/login', async (c) => {
@@ -133,7 +161,7 @@ admin.post('/corrections/:id', async (c) => {
 admin.get('/uploads/*', async (c) => {
   const key = decodeURIComponent(new URL(c.req.url).pathname.replace(/^\/api\/admin\/uploads\//, ''));
   if (!/^corrections\/[0-9-]+\/[0-9a-f-]+\.(png|jpg|webp)$/.test(key)) return bad(c, 'Not found', 404);
-  const obj = await c.env.UPLOADS.get(key);
+  const obj = c.env.UPLOADS ? await c.env.UPLOADS.get(key) : null;
   if (!obj) return bad(c, 'Not found', 404);
   return new Response(obj.body, {
     headers: { 'Content-Type': obj.httpMetadata?.contentType ?? 'application/octet-stream', 'Cache-Control': 'private, no-store', 'Content-Disposition': 'inline' },

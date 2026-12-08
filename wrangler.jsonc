@@ -15,26 +15,25 @@
   },
 
   // Creators, facts, sources, SEBI registry, suggestions, corrections, glossary, admins.
-  // Replace database_id with the id printed by `wrangler d1 create creator-check`.
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "creator-check",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "ab15d883-463f-42da-9764-071aac71057f",
       "migrations_dir": "migrations"
     }
   ],
 
   // Cache for public lookups and admin sessions.
-  // Replace id with the id printed by `wrangler kv namespace create CACHE`.
   "kv_namespaces": [
-    { "binding": "CACHE", "id": "00000000000000000000000000000000" }
+    { "binding": "CACHE", "id": "0a723d775c5045af8a65b4a80898ccf2" }
   ],
 
-  // Correction screenshots and weekly backups.
-  "r2_buckets": [
-    { "binding": "UPLOADS", "bucket_name": "creator-check-uploads" }
-  ],
+  // Correction screenshots and weekly backups. R2 must be enabled on the account first
+  // (Cloudflare dashboard > R2). Then uncomment this block and redeploy; the bucket is created automatically.
+  // "r2_buckets": [
+  //   { "binding": "UPLOADS", "bucket_name": "creator-check-uploads" }
+  // ],
 
   // Optional: plain-language explanations in Check a post. Turn on with AI_ENABLED = "true".
   "ai": { "binding": "AI" },

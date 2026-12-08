@@ -321,7 +321,7 @@ ${[['SEBI registration', 'Only registered Investment Advisers and Research Analy
 <label class="field"><span>${t('repFact')}</span><select name="factKind"><option value="registration">${t('k1').slice(4)}</option><option value="paid_posts">${t('k2').slice(4)}</option><option value="earnings">${t('k3').slice(4)}</option><option value="past_calls">${t('k4').slice(4)}</option><option value="other">${t('repOther')}</option></select></label>
 <label class="field"><span>${t('repMsg')}</span><textarea name="message" required minlength="10" maxlength="3000"></textarea></label>
 <label class="field"><span>${t('repContact')}</span><input name="contact" maxlength="200" autocomplete="email"></label>
-<label class="field"><span>${t('repShot')}</span><input name="screenshot" type="file" accept="image/png,image/jpeg,image/webp"></label>
+${(await config()).uploadsEnabled ? `<label class="field"><span>${t('repShot')}</span><input name="screenshot" type="file" accept="image/png,image/jpeg,image/webp"></label>` : ''}
 <label class="check"><input type="checkbox" name="isCreator" value="true"> ${t('repIsCreator')}</label>
 <div id="rfTs"></div><button class="btn" type="submit">${t('send')}</button><div id="rfStatus" class="status" role="status"></div>
 <p class="note" style="margin:0">See our <a href="#privacy">privacy notice</a> for how we handle what you send.</p></form><aside class="aside">${ask()}</aside></div>`;

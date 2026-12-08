@@ -2,7 +2,7 @@ export interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
   CACHE: KVNamespace;
-  UPLOADS: R2Bucket;
+  UPLOADS?: R2Bucket; // optional until R2 is enabled on the account
   AI?: Ai;
   RL_READ: RateLimit;
   RL_WRITE: RateLimit;
