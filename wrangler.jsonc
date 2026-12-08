@@ -1,0 +1,68 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "creator-check",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+
+  // Front end: static files in ./public. The Worker only runs for the API.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Creators, facts, sources, SEBI registry, suggestions, corrections, glossary, admins.
+  // Replace database_id with the id printed by `wrangler d1 create creator-check`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "creator-check",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Cache for public lookups and admin sessions.
+  // Replace id with the id printed by `wrangler kv namespace create CACHE`.
+  "kv_namespaces": [
+    { "binding": "CACHE", "id": "00000000000000000000000000000000" }
+  ],
+
+  // Correction screenshots and weekly backups.
+  "r2_buckets": [
+    { "binding": "UPLOADS", "bucket_name": "creator-check-uploads" }
+  ],
+
+  // Optional: plain-language explanations in Check a post. Turn on with AI_ENABLED = "true".
+  "ai": { "binding": "AI" },
+
+  "ratelimits": [
+    { "name": "RL_READ", "namespace_id": "4101", "simple": { "limit": 120, "period": 60 } },
+    { "name": "RL_WRITE", "namespace_id": "4102", "simple": { "limit": 5, "period": 60 } },
+    { "name": "RL_AI", "namespace_id": "4103", "simple": { "limit": 10, "period": 60 } },
+    { "name": "RL_LOGIN", "namespace_id": "4104", "simple": { "limit": 5, "period": 60 } }
+  ],
+
+  "triggers": {
+    // Every 10 minutes between 00:00 and 03:59 UTC (05:30 to 09:29 IST): SEBI import, a batch of pages per run.
+    // Sundays 22:00 UTC: weekly JSON backup to R2.
+    "crons": ["*/10 0-3 * * *", "0 22 * * SUN"]
+  },
+
+  "vars": {
+    "SITE_NAME": "Creator Check",
+    // Cloudflare's always-pass test key. Replace with your Turnstile site key before launch.
+    "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+    "AI_ENABLED": "false",
+    "AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "SEBI_PAGES_PER_RUN": "30",
+    "CONTACT_EMAIL": "grievance@example.com"
+  },
+
+  // Secrets (set with `wrangler secret put`): TURNSTILE_SECRET, IP_HASH_SALT
+
+  "observability": { "enabled": true, "head_sampling_rate": 1 }
+}
