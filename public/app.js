@@ -1,4 +1,5 @@
-/* Creator Check front end. Plain JS, hash routes, data from /api. */
+/* Creator Check front end. Plain JS, hash routes, data from /api.
+   Design rule: one column, one job per screen, plain words. */
 (() => {
   'use strict';
 
@@ -6,88 +7,88 @@
   const T = {
     en: {
       head: 'Who is behind this stock tip?',
-      sub: 'Look up a finance creator before you act on their tip. We show facts with sources, never ratings.',
-      label: 'Creator name, @handle, or post link', check: 'Check', post: 'Check a post', try: 'Try a sample creator:', recent: 'Recently added:',
-      note: "We don't rate creators or tell you what to buy. Every fact shows its source and date.",
-      back: '← Back to search', askT: 'Ask before you act',
-      ask: ['Who said this first, and what do they gain?', 'Why this stock, in one line I understand?', 'What if it falls 20% next week?'],
-      share: 'Share this card', report: 'Report an error', shared: 'Copied a short summary. Paste it in WhatsApp.',
-      nf: "We couldn't find", nfMK: 'What this means',
-      nfM: "This name is not in our directory yet. Check SEBI's lists below for a registration.",
-      nfNK: 'What it does not mean',
-      nfN: "It doesn't mean they are a scam. Many creators only teach. But if they are not registered, they should not give you personal stock calls.",
-      sug: 'Suggest adding this creator', sugd: 'Thanks. A moderator will check official sources before adding anything.',
-      k1: '1 · SEBI registration', k2: '2 · Paid posts', k3: '3 · How they earn', k4: '4 · Past calls',
-      fol: 'Followers', sample: 'Sample creator. Not a real person.', checked: 'Checked',
-      navSearch: 'Search', navPost: 'Check a post', navHow: 'How to read a creator', navWords: 'Words explained', navAbout: 'About',
-      foot: 'Creator Check shows facts with sources. It does not give investment advice, rate creators or tell you what to buy or sell.',
+      sub: 'Look up a finance creator before you trust their tip.',
+      label: 'Name or @handle', check: 'Check', try: 'Try:', recent: 'Recently added:',
+      steps: [['Search', 'a creator’s name'], ['See 4 facts', 'each with a source'], ['Ask 3 questions', 'then decide yourself']],
+      note: 'We never rate creators or tell you to buy or sell.',
+      back: '← Back', askT: 'Before you act, ask yourself',
+      ask: ['Who said this first, and what do they gain?', 'Why this stock? Can I explain it in one line?', 'What if it falls 20% next week?'],
+      share: 'Share on WhatsApp', report: 'Report an error', reportQ: 'Something wrong? Tell us',
+      shared: 'Copied. Paste it in WhatsApp.',
+      nf: "We couldn't find",
+      nfM: 'This creator is not in our list yet. That does not mean they are a scam. But if they are not SEBI registered, they should not give you personal stock tips.',
+      sug: 'Ask us to add this creator', sugd: 'Thanks. We will check official sources before adding anything.',
+      k1: 'Registered with SEBI?', k2: 'Paid posts?', k3: 'How do they make money?', k4: 'Proof of past calls?',
+      fol: 'followers', sample: 'Sample creator. Not a real person.', checked: 'Checked', source: 'Source',
+      navSearch: 'Search', navPost: 'Check a post', navLearn: 'Learn', navAbout: 'About',
+      foot: 'Facts with sources. Not investment advice.',
       lDisc: 'Not investment advice', lPriv: 'Privacy', lTerms: 'Terms', lCorr: 'Corrections and takedowns',
-      loading: 'Loading…', error: 'Something went wrong. Please try again.', results: 'Results for', sources: 'Sources',
-      fact: 'Fact', source: 'Source', lastChecked: 'Last checked', notAvail: 'Not available',
-      regOn: 'On SEBI list', regOff: 'Not on SEBI lists', onSebi: 'Names on SEBI lists that match',
-      onSebiNote: 'A matching name is not proof it is the same person. Ask for the registration number and compare it here.',
-      sebiNone: 'No matching name on SEBI\'s adviser or analyst lists.', listUpdated: 'SEBI lists last synced',
-      never: 'Every fact links to its source. We never say buy or sell.',
-      regLive: 'This registration number is on SEBI\'s current list', regGone: 'This number is no longer on SEBI\'s current list',
-      postT: 'Paste the reel, video or post you just saw. We find the creator and explain the jargon.',
-      postLink: 'Post link', postText: 'Words from the post (optional)', postTextHint: 'Paste the caption or type what was said. We never read your chats.',
-      postGo: 'Check post', explainAI: 'Also explain the jargon in plain words (AI)',
+      loading: 'Loading…', error: 'Something went wrong. Please try again.', results: 'Results for',
+      regOn: 'On SEBI list', regOff: 'Not on SEBI lists', onSebi: 'Similar names on SEBI’s lists',
+      onSebiNote: 'A matching name does not prove it is the same person. Ask them for their registration number.',
+      regLive: 'Registration number on SEBI’s list today', regGone: 'This number is no longer on SEBI’s list',
+      postT: 'Paste the link or the words from a post you saw. We find the creator and explain the hard words.',
+      postBox: 'Link or words from the post', postPh: 'e.g. “XYZ just gave a breakout! Target ₹480 in 2 weeks. Join my premium group…”',
+      postGo: 'Check post', explainAI: 'Also explain it in plain words (AI)', postNeed: 'Paste a link or some words first.',
       tapWord: 'Tap an underlined word to see what it means.', noCreator: "We couldn't tell who made this post.",
-      noCreatorM: 'Reel and video links often hide the creator. Paste their @handle in the words box, or search their name.',
-      seeSheet: 'See full fact sheet', wordsFound: 'Words explained in this post', noWords: 'No jargon from our list in this text.',
-      aiT: 'In plain words', aiNote: 'Written by AI. A filter blocks any buy, sell, price or rating words.',
-      aiFiltered: 'The AI answer broke our no-advice rule, so we hid it. The word meanings above are from our glossary.',
-      aiFail: 'The AI explanation is not available right now. The word meanings above are from our glossary.',
+      noCreatorM: 'Reel links often hide the creator. Add their @handle in the box, or search their name.',
+      seeSheet: 'See their 4 facts', noWords: 'No hard words from our list in this text.',
+      aiT: 'In plain words', aiNote: 'Written by AI. A filter blocks buy, sell, price or rating words.',
+      aiFiltered: 'The AI answer broke our no-advice rule, so we hid it.', aiFail: 'The AI explanation is not available right now.',
       verify: 'Please complete the check below.', send: 'Send',
-      repT: 'Report an error or ask for a takedown', repLead: 'A moderator checks the official source before anything changes. We reply if you leave a contact.',
-      repKind: 'What do you need?', repErr: 'A fact is wrong or out of date', repTd: 'I am this creator and want something removed',
-      repCreator: 'Creator', repFact: 'Which fact?', repOther: 'Something else', repMsg: 'What is wrong? Link to proof if you can.',
-      repContact: 'Your email or phone (optional, only used to reply)', repShot: 'Screenshot (optional, PNG/JPG/WebP, up to 5 MB)',
-      repIsCreator: 'I am this creator or their authorised representative', repDone: 'Thanks. Your report is in the queue. A moderator will check the source.',
-      sugT: 'Suggest a creator', sugLink: 'Link to their profile (optional)', sugNote: 'Why should we add them? (optional)',
+      learnLead: 'Four things to check before you trust a tip.',
+      learn4: [['Registered with SEBI?', 'Only SEBI-registered advisers and analysts may give stock advice. You can complain about them to SEBI.'], ['Paid posts?', 'An #ad or paid-partnership tag means a brand paid for the post.'], ['How do they make money?', 'Paid groups, courses and referral links pay the creator even when their tips fail.'], ['Proof of past calls?', 'Only verified records count. Profit screenshots are easy to fake.']],
+      fakeT: 'Don’t trust these', fake: ['Follower count', 'A confident tone', 'Profit screenshots', '“Everyone is buying”'],
+      wordsT: 'Words you will see', wordsTap: 'Tap a word to see what it means.',
+      checkSebi: 'Check any registration yourself on SEBI’s website.',
+      repT: 'Report an error', repLead: 'We check the official source before changing anything.',
+      repKind: 'What do you need?', repErr: 'A fact is wrong or old', repTd: 'I am this creator and want something removed',
+      repCreator: 'Creator', repMsg: 'What is wrong?', repContact: 'Your email or phone, if you want a reply (optional)',
+      repShot: 'Screenshot (optional, up to 5 MB)', repIsCreator: 'I am this creator or speak for them',
+      repDone: 'Thanks. We will check the source.', sugT: 'Ask us to add a creator', sugLink: 'Link to their profile (optional)',
       langNote: 'This page is in English for now.',
     },
     hi: {
       head: 'यह स्टॉक टिप किसने दी?',
-      sub: 'किसी फाइनेंस क्रिएटर की टिप पर काम करने से पहले उन्हें देखें। हम स्रोत के साथ तथ्य दिखाते हैं, कभी रेटिंग नहीं।',
-      label: 'क्रिएटर का नाम, @हैंडल या पोस्ट लिंक', check: 'जाँचें', post: 'पोस्ट जाँचें', try: 'सैंपल क्रिएटर आज़माएँ:', recent: 'हाल में जोड़े गए:',
-      note: 'हम क्रिएटर को रेट नहीं करते और न बताते हैं कि क्या खरीदें। हर तथ्य के साथ स्रोत और तारीख है।',
-      back: '← खोज पर वापस', askT: 'काम करने से पहले पूछें',
-      ask: ['यह बात सबसे पहले किसने कही, और उन्हें क्या फायदा?', 'यही स्टॉक क्यों, एक आसान लाइन में?', 'अगर अगले हफ्ते 20% गिर गया तो?'],
-      share: 'यह कार्ड शेयर करें', report: 'गलती बताएं', shared: 'छोटा सारांश कॉपी हो गया। इसे WhatsApp में पेस्ट करें।',
-      nf: 'हमें नहीं मिला', nfMK: 'इसका मतलब',
-      nfM: 'यह नाम अभी हमारी डायरेक्टरी में नहीं है। रजिस्ट्रेशन के लिए नीचे सेबी की सूची देखें।',
-      nfNK: 'इसका मतलब यह नहीं',
-      nfN: 'इसका मतलब यह नहीं कि वे धोखेबाज़ हैं। कई क्रिएटर सिर्फ़ सिखाते हैं। लेकिन रजिस्टर्ड नहीं हैं तो उन्हें आपको निजी स्टॉक कॉल नहीं देनी चाहिए।',
-      sug: 'इस क्रिएटर को जोड़ने का सुझाव दें', sugd: 'धन्यवाद। कुछ भी जोड़ने से पहले मॉडरेटर आधिकारिक स्रोत जाँचेंगे।',
-      k1: '1 · सेबी रजिस्ट्रेशन', k2: '2 · पेड पोस्ट', k3: '3 · वे कैसे कमाते हैं', k4: '4 · पिछली कॉल',
-      fol: 'फॉलोअर्स', sample: 'सैंपल क्रिएटर। असली व्यक्ति नहीं।', checked: 'जाँचा गया',
-      navSearch: 'खोजें', navPost: 'पोस्ट जाँचें', navHow: 'क्रिएटर को कैसे समझें', navWords: 'शब्दों के अर्थ', navAbout: 'हमारे बारे में',
-      foot: 'Creator Check स्रोत के साथ तथ्य दिखाता है। यह निवेश सलाह नहीं देता, क्रिएटर को रेट नहीं करता और न बताता है कि क्या खरीदें या बेचें।',
+      sub: 'किसी फाइनेंस क्रिएटर की टिप पर भरोसा करने से पहले उन्हें देखें।',
+      label: 'नाम या @हैंडल', check: 'जाँचें', try: 'आज़माएँ:', recent: 'हाल में जोड़े गए:',
+      steps: [['खोजें', 'क्रिएटर का नाम'], ['4 तथ्य देखें', 'हर एक का स्रोत'], ['3 सवाल पूछें', 'फिर खुद तय करें']],
+      note: 'हम कभी क्रिएटर को रेट नहीं करते और न खरीदने-बेचने को कहते हैं।',
+      back: '← वापस', askT: 'कुछ करने से पहले खुद से पूछें',
+      ask: ['यह बात सबसे पहले किसने कही, और उन्हें क्या फायदा?', 'यही स्टॉक क्यों? क्या मैं एक लाइन में समझा सकता हूँ?', 'अगर अगले हफ्ते 20% गिर गया तो?'],
+      share: 'WhatsApp पर शेयर करें', report: 'गलती बताएं', reportQ: 'कुछ गलत है? हमें बताएं',
+      shared: 'कॉपी हो गया। WhatsApp में पेस्ट करें।',
+      nf: 'हमें नहीं मिला',
+      nfM: 'यह क्रिएटर अभी हमारी सूची में नहीं है। इसका मतलब यह नहीं कि वे धोखेबाज़ हैं। लेकिन अगर वे सेबी में रजिस्टर्ड नहीं हैं, तो उन्हें आपको निजी स्टॉक टिप नहीं देनी चाहिए।',
+      sug: 'इस क्रिएटर को जोड़ने को कहें', sugd: 'धन्यवाद। कुछ भी जोड़ने से पहले हम आधिकारिक स्रोत जाँचेंगे।',
+      k1: 'सेबी में रजिस्टर्ड?', k2: 'पेड पोस्ट?', k3: 'वे पैसे कैसे कमाते हैं?', k4: 'पिछली कॉल का सबूत?',
+      fol: 'फॉलोअर्स', sample: 'सैंपल क्रिएटर। असली व्यक्ति नहीं।', checked: 'जाँचा गया', source: 'स्रोत',
+      navSearch: 'खोजें', navPost: 'पोस्ट जाँचें', navLearn: 'सीखें', navAbout: 'हमारे बारे में',
+      foot: 'स्रोत के साथ तथ्य। निवेश सलाह नहीं।',
       lDisc: 'निवेश सलाह नहीं', lPriv: 'प्राइवेसी', lTerms: 'नियम', lCorr: 'सुधार और हटाने का अनुरोध',
-      loading: 'लोड हो रहा है…', error: 'कुछ गड़बड़ हुई। फिर से कोशिश करें।', results: 'नतीजे:', sources: 'स्रोत',
-      fact: 'तथ्य', source: 'स्रोत', lastChecked: 'आख़िरी जाँच', notAvail: 'उपलब्ध नहीं',
+      loading: 'लोड हो रहा है…', error: 'कुछ गड़बड़ हुई। फिर से कोशिश करें।', results: 'नतीजे:',
       regOn: 'सेबी सूची में', regOff: 'सेबी सूची में नहीं', onSebi: 'सेबी सूची में मिलते-जुलते नाम',
-      onSebiNote: 'नाम मिलना इस बात का सबूत नहीं कि यह वही व्यक्ति है। रजिस्ट्रेशन नंबर माँगें और यहाँ मिलाएँ।',
-      sebiNone: 'सेबी की सलाहकार या एनालिस्ट सूची में ऐसा कोई नाम नहीं।', listUpdated: 'सेबी सूची आख़िरी बार मिलाई गई',
-      never: 'हर तथ्य अपने स्रोत से जुड़ा है। हम कभी खरीदने या बेचने को नहीं कहते।',
-      regLive: 'यह रजिस्ट्रेशन नंबर सेबी की मौजूदा सूची में है', regGone: 'यह नंबर अब सेबी की मौजूदा सूची में नहीं है',
-      postT: 'अभी देखी रील, वीडियो या पोस्ट पेस्ट करें। हम क्रिएटर ढूँढते हैं और कठिन शब्द समझाते हैं।',
-      postLink: 'पोस्ट लिंक', postText: 'पोस्ट के शब्द (वैकल्पिक)', postTextHint: 'कैप्शन पेस्ट करें या जो कहा गया वह लिखें। हम आपकी चैट कभी नहीं पढ़ते।',
-      postGo: 'पोस्ट जाँचें', explainAI: 'कठिन शब्द आसान भाषा में भी समझाएँ (AI)',
+      onSebiNote: 'नाम मिलना इस बात का सबूत नहीं कि यह वही व्यक्ति है। उनसे रजिस्ट्रेशन नंबर माँगें।',
+      regLive: 'रजिस्ट्रेशन नंबर आज सेबी की सूची में है', regGone: 'यह नंबर अब सेबी की सूची में नहीं है',
+      postT: 'देखी हुई पोस्ट का लिंक या शब्द पेस्ट करें। हम क्रिएटर ढूँढते हैं और कठिन शब्द समझाते हैं।',
+      postBox: 'पोस्ट का लिंक या शब्द', postPh: 'जैसे “XYZ ने ब्रेकआउट दिया! 2 हफ्ते में टारगेट ₹480। मेरे प्रीमियम ग्रुप में जुड़ें…”',
+      postGo: 'पोस्ट जाँचें', explainAI: 'आसान भाषा में भी समझाएँ (AI)', postNeed: 'पहले कोई लिंक या शब्द पेस्ट करें।',
       tapWord: 'मतलब देखने के लिए रेखांकित शब्द पर टैप करें।', noCreator: 'हम नहीं बता सके कि यह पोस्ट किसने बनाई।',
-      noCreatorM: 'रील और वीडियो लिंक में अक्सर क्रिएटर नहीं दिखता। शब्दों वाले बॉक्स में उनका @हैंडल डालें या नाम खोजें।',
-      seeSheet: 'पूरी फ़ैक्ट शीट देखें', wordsFound: 'इस पोस्ट के शब्दों के अर्थ', noWords: 'इस टेक्स्ट में हमारी सूची का कोई कठिन शब्द नहीं।',
+      noCreatorM: 'रील लिंक में अक्सर क्रिएटर नहीं दिखता। बॉक्स में उनका @हैंडल जोड़ें या नाम खोजें।',
+      seeSheet: 'उनके 4 तथ्य देखें', noWords: 'इस टेक्स्ट में हमारी सूची का कोई कठिन शब्द नहीं।',
       aiT: 'आसान शब्दों में', aiNote: 'AI ने लिखा। एक फ़िल्टर खरीद, बिक्री, भाव या रेटिंग वाले शब्द रोकता है।',
-      aiFiltered: 'AI का जवाब हमारे "सलाह नहीं" नियम के ख़िलाफ़ था, इसलिए छिपा दिया। ऊपर के अर्थ हमारी शब्दावली से हैं।',
-      aiFail: 'AI से समझाना अभी उपलब्ध नहीं। ऊपर के अर्थ हमारी शब्दावली से हैं।',
+      aiFiltered: 'AI का जवाब हमारे "सलाह नहीं" नियम के ख़िलाफ़ था, इसलिए छिपा दिया।', aiFail: 'AI से समझाना अभी उपलब्ध नहीं।',
       verify: 'कृपया नीचे की जाँच पूरी करें।', send: 'भेजें',
-      repT: 'गलती बताएं या हटाने का अनुरोध करें', repLead: 'कुछ भी बदलने से पहले मॉडरेटर आधिकारिक स्रोत जाँचते हैं। संपर्क छोड़ें तो हम जवाब देंगे।',
+      learnLead: 'किसी टिप पर भरोसा करने से पहले चार बातें जाँचें।',
+      learn4: [['सेबी में रजिस्टर्ड?', 'सिर्फ़ सेबी में रजिस्टर्ड सलाहकार और एनालिस्ट ही स्टॉक सलाह दे सकते हैं। आप सेबी से उनकी शिकायत कर सकते हैं।'], ['पेड पोस्ट?', '#ad या पेड पार्टनरशिप टैग का मतलब है कि किसी ब्रांड ने पोस्ट के पैसे दिए।'], ['वे पैसे कैसे कमाते हैं?', 'पेड ग्रुप, कोर्स और रेफ़रल लिंक से क्रिएटर कमाते हैं, चाहे टिप गलत निकले।'], ['पिछली कॉल का सबूत?', 'सिर्फ़ जाँचा हुआ रिकॉर्ड मायने रखता है। मुनाफ़े के स्क्रीनशॉट आसानी से नकली बनते हैं।']],
+      fakeT: 'इन पर भरोसा न करें', fake: ['फॉलोअर्स की गिनती', 'पक्के भरोसे वाला लहजा', 'मुनाफ़े के स्क्रीनशॉट', '“सब खरीद रहे हैं”'],
+      wordsT: 'शब्द जो आप देखेंगे', wordsTap: 'मतलब देखने के लिए शब्द पर टैप करें।',
+      checkSebi: 'कोई भी रजिस्ट्रेशन खुद सेबी की वेबसाइट पर जाँचें।',
+      repT: 'गलती बताएं', repLead: 'कुछ भी बदलने से पहले हम आधिकारिक स्रोत जाँचते हैं।',
       repKind: 'आपको क्या चाहिए?', repErr: 'कोई तथ्य गलत या पुराना है', repTd: 'मैं यही क्रिएटर हूँ और कुछ हटवाना चाहता/चाहती हूँ',
-      repCreator: 'क्रिएटर', repFact: 'कौन सा तथ्य?', repOther: 'कुछ और', repMsg: 'क्या गलत है? हो सके तो सबूत का लिंक दें।',
-      repContact: 'आपका ईमेल या फ़ोन (वैकल्पिक, सिर्फ़ जवाब के लिए)', repShot: 'स्क्रीनशॉट (वैकल्पिक, PNG/JPG/WebP, 5 MB तक)',
-      repIsCreator: 'मैं यही क्रिएटर या उनका अधिकृत प्रतिनिधि हूँ', repDone: 'धन्यवाद। आपकी रिपोर्ट कतार में है। मॉडरेटर स्रोत जाँचेंगे।',
-      sugT: 'क्रिएटर का सुझाव दें', sugLink: 'उनकी प्रोफ़ाइल का लिंक (वैकल्पिक)', sugNote: 'उन्हें क्यों जोड़ें? (वैकल्पिक)',
+      repCreator: 'क्रिएटर', repMsg: 'क्या गलत है?', repContact: 'जवाब चाहिए तो ईमेल या फ़ोन (वैकल्पिक)',
+      repShot: 'स्क्रीनशॉट (वैकल्पिक, 5 MB तक)', repIsCreator: 'मैं यही क्रिएटर हूँ या उनकी ओर से हूँ',
+      repDone: 'धन्यवाद। हम स्रोत जाँचेंगे।', sugT: 'क्रिएटर जोड़ने को कहें', sugLink: 'उनकी प्रोफ़ाइल का लिंक (वैकल्पिक)',
       langNote: 'यह पेज अभी अंग्रेज़ी में है।',
     },
   };
@@ -134,62 +135,52 @@
 
   // ---------- Building blocks ----------
   const KIND = { registration: ['k1', 0], paid_posts: ['k2', 1], earnings: ['k3', 1], past_calls: ['k4', 0] };
+  const ORDER = ['registration', 'paid_posts', 'earnings', 'past_calls'];
   const pick = (f, field) => (lang === 'hi' && f[field + '_hi']) || f[field + '_en'];
-  const srcChip = (f) => {
-    const label = `${t('checked')} ${fmtDate(f.checked_on)} · ${esc(f.source.title)}`;
+  const srcLine = (f) => {
+    const label = `${t('source')}: ${esc(f.source.title)} · ${t('checked')} ${fmtDate(f.checked_on)}`;
     return f.source.url ? `<a class="src" href="${esc(f.source.url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>` : `<span class="src">${label}</span>`;
   };
-  const factCard = (f) => {
+  const factRow = (f) => {
     const [k, money] = KIND[f.kind] || ['k1', 0];
-    return `<div class="glass fact${money ? ' money' : ''}"><div class="lab">${t(k)}</div><div class="val">${esc(pick(f, 'headline'))}</div><div class="body">${esc(pick(f, 'detail'))}</div>${srcChip(f)}</div>`;
+    return `<div class="fact${money ? ' money' : ''}"><div class="lab">${t(k)}</div><div class="val">${esc(pick(f, 'headline'))}</div><div class="body">${esc(pick(f, 'detail'))}</div>${srcLine(f)}</div>`;
   };
   const ask = () => `<div class="glass ask"><h3>${t('askT')}</h3><ol>${t('ask').map((q) => `<li>${esc(q)}</li>`).join('')}</ol></div>`;
   const initial = (name) => esc((name || '?').trim()[0] || '?');
-  const handlesText = (c) => (c.handles || []).map((h) => `@${h.handle}`).filter((v, i, a) => a.indexOf(v) === i).join(', ') + (c.handles?.length ? ' · ' + [...new Set(c.handles.map((h) => h.platform))].map((p) => p[0].toUpperCase() + p.slice(1)).join(', ') : '');
+  const handlesText = (c) => [...new Set((c.handles || []).map((h) => '@' + h.handle))].join(', ');
   const factOf = (c, kind) => c.facts.find((f) => f.kind === kind);
-  const preview = (c) => {
-    const row = (kind, m) => { const f = factOf(c, kind); return f ? `<div class="prow${m ? ' m' : ''}"><i></i><span>${t(KIND[kind][0]).slice(4)}</span><b>${esc(f.short_en || f.headline_en)}</b></div>` : ''; };
-    return `<a class="glass preview" href="#creator-${esc(c.slug)}" style="text-decoration:none;color:inherit"><div class="who"><div class="av" aria-hidden="true">${initial(c.name)}</div><div><div style="font-size:18px;font-weight:500">${esc(c.name)}</div><div class="note" style="font-size:12px">${esc(handlesText(c))}</div></div></div>${c.is_sample ? `<span class="sample">${t('sample')}</span>` : ''}${row('registration')}${row('paid_posts', 1)}${row('earnings', 1)}${row('past_calls')}</a>`;
-  };
+  const back = (href = '#home') => `<a class="back" href="${href}">${t('back')}</a>`;
   const skeleton = (n = 2) => Array.from({ length: n }, () => '<div class="skeleton"></div>').join('');
   const status = (id, msg, kind) => { const el = document.getElementById(id); if (el) { el.textContent = msg; el.className = 'status' + (kind ? ' ' + kind : ''); } };
 
   // ---------- Views ----------
   async function viewHome(el) {
-    el.innerHTML = `<section class="panel"><div class="hero"><a class="badge" href="#how-to-read"><b>New</b>Facts, not ratings →</a><h1 class="grad">${t('head')}</h1><p class="lead">${t('sub')}</p>
-<form class="search glass" id="sf" role="search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="#9AA0AE" stroke-width="1.6"/><path d="M13.5 13.5L17 17" stroke="#9AA0AE" stroke-width="1.6" stroke-linecap="round"/></svg><label for="q" class="sr">${t('label')}</label><input id="q" type="search" autocomplete="off" maxlength="200" placeholder="${t('label')}" required minlength="2"><button class="btn" type="submit">${t('check')}</button></form>
-<div class="chips" id="featured"></div></div><div class="stage" id="stage">${skeleton(3)}</div></section>
-<section class="center"><h2>Three steps. No ratings.</h2><div class="steps">${[['Search', 'Type a name or @handle, or paste the reel link you just saw.'], ['See 4 facts', 'Registration, paid posts, how they earn, past calls. Same order, every creator.'], ['Ask 3 questions', 'Then decide for yourself. We never say buy or sell.']].map(([a, b], i) => `<div class="glass step"><div class="ic">${i + 1}</div><h3>${a}</h3><div class="body" style="font-size:15px">${b}</div></div>`).join('')}</div><p class="note" style="margin-top:28px">${t('note')}</p></section>`;
+    el.innerHTML = `<section class="hero"><h1 class="grad">${t('head')}</h1><p class="lead">${t('sub')}</p>
+<form class="search glass" id="sf" role="search"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="#A3A9B6" stroke-width="1.6"/><path d="M13.5 13.5L17 17" stroke="#A3A9B6" stroke-width="1.6" stroke-linecap="round"/></svg><label for="q" class="sr">${t('label')}</label><input id="q" type="search" autocomplete="off" maxlength="200" placeholder="${t('label')}" required minlength="2"><button class="btn" type="submit">${t('check')}</button></form>
+<div class="chips" id="featured"></div>
+<ol class="steps">${t('steps').map(([a, b]) => `<li><span><b>${a}</b><br>${b}</span></li>`).join('')}</ol>
+<p class="note" style="margin-top:16px">${t('note')}</p></section>`;
     try {
       const { creators } = await api('/creators');
-      document.getElementById('featured').innerHTML = creators.length ? `${creators.every((c) => c.is_sample) ? t('try') : t('recent')} ${creators.map((c) => `<a class="chip" href="#creator-${esc(c.slug)}">${esc(c.name)}</a>`).join('')}` : '';
-      const first = creators[0];
-      const stage = document.getElementById('stage');
-      if (!first) { stage.remove(); return; }
-      const c = await api('/creators/' + encodeURIComponent(first.slug));
-      const reg = factOf(c, 'registration'); const earn = factOf(c, 'earnings');
-      stage.innerHTML = `${reg ? factCard(reg) : '<div></div>'}${preview(c)}${earn ? factCard(earn) : '<div></div>'}`;
-    } catch (e) { document.getElementById('stage')?.remove(); }
+      document.getElementById('featured').innerHTML = creators.length ? `${creators.every((c) => c.is_sample) ? t('try') : t('recent')} ${creators.slice(0, 3).map((c) => `<a class="chip" href="#creator-${esc(c.slug)}">${esc(c.name)}</a>`).join('')}` : '';
+    } catch (e) { /* chips are optional */ }
   }
 
   async function viewCreator(el, slug) {
-    el.innerHTML = `<a class="back" href="#home">${t('back')}</a>${skeleton(2)}`;
+    el.innerHTML = back() + skeleton(2);
     let c;
     try { c = await api('/creators/' + encodeURIComponent(slug)); } catch (e) {
       if (e.status === 404) { location.replace('#search=' + encodeURIComponent(slug)); return; }
-      el.innerHTML = `<a class="back" href="#home">${t('back')}</a><p class="status err">${esc(e.message)}</p>`; return;
+      el.innerHTML = `${back()}<p class="status err">${esc(e.message)}</p>`; return;
     }
-    const regLine = c.registry ? `<p class="note" style="margin:0">${c.registry.active ? t('regLive') : t('regGone')}: <b>${esc(c.registry.reg_no)}</b> (${esc(c.registry.type)}, ${esc(c.registry.name)}). ${t('listUpdated')}: ${fmtDate(c.registry.last_seen)}.</p>` : '';
-    const rows = ['registration', 'paid_posts', 'earnings', 'past_calls'].map((k) => {
-      const f = factOf(c, k);
-      return `<tr><td>${t(KIND[k][0]).slice(4)}</td><td>${f ? (f.source.url ? `<a href="${esc(f.source.url)}" target="_blank" rel="noopener noreferrer">${esc(f.source.title)}</a>` : esc(f.source.title)) : '—'}</td><td>${f ? fmtDate(f.checked_on) : t('notAvail')}</td></tr>`;
-    }).join('');
-    el.innerHTML = `<a class="back" href="#home">${t('back')}</a><div class="head"><div class="av" aria-hidden="true">${initial(c.name)}</div><div><h1 class="grad2 page-title">${esc((lang === 'hi' && c.name_hi) || c.name)}</h1><div class="meta"><span>${esc(handlesText(c))}</span>${c.followers ? `<span>·</span><span style="font-size:13px">${t('fol')}: ${esc(c.followers)}</span>` : ''}${c.is_sample ? `<span class="sample">${t('sample')}</span>` : ''}</div></div></div>
-<div class="sheet"><div class="stack"><div class="facts">${c.facts.map(factCard).join('')}</div>${regLine}
-<div class="glass tbl"><h3>${t('sources')}</h3><table><thead><tr><th>${t('fact')}</th><th>${t('source')}</th><th>${t('lastChecked')}</th></tr></thead><tbody>${rows}</tbody></table></div></div>
-<aside class="aside">${ask()}<button class="btn" id="share" type="button">${t('share')}</button><a class="btn ghost" href="#report-${esc(c.slug)}">${t('report')}</a><div id="msg" class="note" role="status"></div><p class="note" style="margin:0">${t('never')}</p></aside></div>`;
+    const facts = ORDER.map((k) => factOf(c, k)).filter(Boolean);
+    const regLine = c.registry ? `<span class="src">${c.registry.active ? t('regLive') : t('regGone')}: ${esc(c.registry.reg_no)}</span>` : '';
+    el.innerHTML = `${back()}<div class="who"><div class="av" aria-hidden="true">${initial(c.name)}</div><div><h1 class="page-title">${esc((lang === 'hi' && c.name_hi) || c.name)}</h1><div class="meta">${esc(handlesText(c))}${c.followers ? ` · ${esc(c.followers)} ${t('fol')}` : ''}</div>${c.is_sample ? `<span class="sample">${t('sample')}</span>` : ''}</div></div>
+<div class="glass facts">${facts.map(factRow).join('')}${regLine ? `<div class="fact">${regLine}</div>` : ''}</div>
+${ask()}
+<div class="actions"><button class="btn wide" id="share" type="button">${t('share')}</button><div id="msg" class="note" role="status"></div><a class="note" href="#report-${esc(c.slug)}">${t('reportQ')}</a></div>`;
     document.getElementById('share').onclick = async () => {
-      const lines = c.facts.map((f) => `- ${pick(f, 'headline')}`).join('\n');
+      const lines = facts.map((f) => `- ${pick(f, 'headline')}`).join('\n');
       const url = location.origin + '/#creator-' + c.slug;
       const txt = `Creator Check: ${c.name}\n${lines}\n${t('askT')}: ${t('ask').join(' / ')}\n${url}`;
       if (navigator.share) { try { await navigator.share({ title: 'Creator Check: ' + c.name, text: txt }); return; } catch (e) { /* cancelled */ } }
@@ -200,28 +191,27 @@
   }
 
   async function viewSearch(el, q) {
-    el.innerHTML = `<a class="back" href="#home">${t('back')}</a>${skeleton(2)}`;
+    el.innerHTML = back() + skeleton(2);
     let r;
-    try { r = await api('/search?q=' + encodeURIComponent(q)); } catch (e) { el.innerHTML = `<a class="back" href="#home">${t('back')}</a><p class="status err">${esc(e.message)}</p>`; return; }
+    try { r = await api('/search?q=' + encodeURIComponent(q)); } catch (e) { el.innerHTML = `${back()}<p class="status err">${esc(e.message)}</p>`; return; }
     if (r.creators.length === 1) { location.replace('#creator-' + r.creators[0].slug); return; }
     const reg = r.registry.length
-      ? `<div class="glass fact"><div class="lab">${t('onSebi')}</div>${r.registry.map((x) => `<div class="prow"><i></i><span>${esc(x.name)}</span><b>${esc(x.type)} · ${esc(x.reg_no)}</b></div>`).join('')}<div class="body">${t('onSebiNote')}</div>${r.registryUpdated ? `<span class="src">${t('listUpdated')} ${fmtDate(r.registryUpdated)}</span>` : ''}</div>`
-      : (r.link ? '' : `<div class="glass fact"><div class="lab">${t('onSebi')}</div><div class="val" style="font-size:16px;font-weight:400">${t('sebiNone')}</div>${r.registryUpdated ? `<span class="src">${t('listUpdated')} ${fmtDate(r.registryUpdated)}</span>` : ''}</div>`);
+      ? `<div class="glass card"><div class="lab">${t('onSebi')}</div>${r.registry.slice(0, 5).map((x) => `<div class="row"><span>${esc(x.name)}</span><b>${esc(x.type)} · ${esc(x.reg_no)}</b></div>`).join('')}<p class="note">${t('onSebiNote')}</p></div>`
+      : '';
     if (r.creators.length > 1) {
-      el.innerHTML = `<a class="back" href="#home">${t('back')}</a><h1 class="grad2 page-title" style="margin-bottom:24px">${t('results')} “${esc(q)}”</h1><div class="sheet"><div class="stack">${r.creators.map((c) => `<a class="glass result" href="#creator-${esc(c.slug)}"><div class="av" aria-hidden="true">${initial(c.name)}</div><div style="flex:1"><div style="font-weight:500">${esc(c.name)}</div><div class="note">${esc(c.handles)}</div></div><span class="src">${c.registered ? t('regOn') : t('regOff')}</span></a>`).join('')}${reg}</div><aside class="aside">${ask()}</aside></div>`;
+      el.innerHTML = `${back()}<h1 class="page-title">${t('results')} “${esc(q)}”</h1>${r.creators.map((c) => `<a class="glass result" href="#creator-${esc(c.slug)}"><div class="av s" aria-hidden="true">${initial(c.name)}</div><div style="flex:1"><div style="font-weight:500">${esc(c.name)}</div><div class="note">${esc(c.handles)}</div></div><span class="note">${c.registered ? t('regOn') : t('regOff')}</span></a>`).join('')}${reg}`;
       return;
     }
-    el.innerHTML = `<a class="back" href="#home">${t('back')}</a><div class="sheet" style="margin-top:12px"><div class="stack"><div class="ring" aria-hidden="true">?</div><h1 class="grad2" style="font-size:clamp(30px,4.4vw,46px)">${t('nf')} “${esc(q)}”</h1>
-<div class="glass fact"><div class="lab">${t('nfMK')}</div><div class="val" style="font-size:16px;font-weight:400">${t('nfM')}</div></div>${reg}<div class="glass fact"><div class="lab">${t('nfNK')}</div><div class="val" style="font-size:16px;font-weight:400">${t('nfN')}</div></div></div>
-<aside class="aside">${ask()}<button class="btn ghost" id="sugOpen" type="button">${t('sug')}</button><div id="sugBox"></div></aside></div>`;
-    document.getElementById('sugOpen').onclick = (ev) => { ev.target.remove(); suggestForm(document.getElementById('sugBox'), q); };
+    el.innerHTML = `${back()}<h1 class="page-title">${t('nf')} “${esc(q)}”</h1>
+<div class="glass card"><p class="body" style="color:var(--ink);margin:0">${t('nfM')}</p></div>${reg}${ask()}
+<div class="actions" id="sugBox"><button class="btn ghost" id="sugOpen" type="button">${t('sug')}</button></div>`;
+    document.getElementById('sugOpen').onclick = () => suggestForm(document.getElementById('sugBox'), q);
   }
 
   async function suggestForm(box, q) {
-    box.innerHTML = `<form class="glass formcard" id="sugForm"><h3>${t('sugT')}</h3>
+    box.outerHTML = `<form class="glass formcard" id="sugForm"><h3>${t('sugT')}</h3>
 <label class="field"><span>${t('repCreator')}</span><input name="query" value="${esc(q)}" maxlength="200" required minlength="2"></label>
 <label class="field"><span>${t('sugLink')}</span><input name="link" type="url" maxlength="500" placeholder="https://"></label>
-<label class="field"><span>${t('sugNote')}</span><textarea name="note" maxlength="1000"></textarea></label>
 <div id="sugTs"></div><button class="btn" type="submit">${t('send')}</button><div id="sugStatus" class="status" role="status"></div></form>`;
     const form = document.getElementById('sugForm');
     let ts; try { ts = await mountTurnstile(document.getElementById('sugTs')); } catch (e) { status('sugStatus', t('error'), 'err'); }
@@ -230,21 +220,28 @@
       const token = ts && ts.token(); if (!token) { status('sugStatus', t('verify'), 'err'); return; }
       const fd = new FormData(form); const btn = form.querySelector('button'); btn.disabled = true;
       try {
-        await api('/suggestions', { method: 'POST', body: JSON.stringify({ query: fd.get('query'), link: fd.get('link'), note: fd.get('note'), turnstileToken: token }) });
-        box.innerHTML = `<div class="glass formcard"><p class="status ok" role="status">${t('sugd')}</p></div>`;
+        await api('/suggestions', { method: 'POST', body: JSON.stringify({ query: fd.get('query'), link: fd.get('link'), turnstileToken: token }) });
+        form.outerHTML = `<div class="glass formcard"><p class="status ok" role="status">${t('sugd')}</p></div>`;
       } catch (e) { status('sugStatus', e.message, 'err'); ts.reset(); btn.disabled = false; }
     };
   }
 
+  // One box: a link, words, or both. The first http(s) link becomes the link; the rest is the text.
+  const splitPost = (raw) => {
+    const m = raw.match(/https?:\/\/\S+/i);
+    const link = m ? m[0] : '';
+    const text = (m ? raw.replace(m[0], ' ') : raw).replace(/\s+/g, ' ').trim();
+    return { link, text: text ? raw.trim() : '' };
+  };
+
   async function viewCheckPost(el) {
     const cfg = await config();
-    el.innerHTML = `<a class="back" href="#home">${t('back')}</a><h1 class="grad2 page-title">${t('post')}</h1><p class="lead" style="margin:14px 0 24px">${t('postT')}</p>
-<div class="sheet"><div class="stack"><form class="glass formcard" id="pf">
-<label class="field"><span>${t('postLink')}</span><input name="link" type="url" inputmode="url" maxlength="500" placeholder="https://instagram.com/reel/…"></label>
-<label class="field"><span>${t('postText')}</span><textarea name="text" maxlength="2000" placeholder="“XYZ just gave a breakout! My target is ₹480 in 2 weeks. Join my premium group…”"></textarea><span class="note">${t('postTextHint')}</span></label>
+    el.innerHTML = `<h1 class="page-title">${t('navPost')}</h1><p class="lead">${t('postT')}</p>
+<form class="glass formcard" id="pf">
+<label class="field"><span>${t('postBox')}</span><textarea name="post" maxlength="2400" placeholder="${esc(t('postPh'))}"></textarea></label>
 ${cfg.aiEnabled ? `<label class="check"><input type="checkbox" name="explain" id="explain"> ${t('explainAI')}</label><div id="pfTs" hidden></div>` : ''}
-<button class="btn" type="submit">${t('postGo')}</button><div id="pfStatus" class="status" role="status"></div></form><div id="pfOut" class="stack"></div></div>
-<aside class="aside" id="pfAside">${ask()}</aside></div>`;
+<button class="btn" type="submit">${t('postGo')}</button><div id="pfStatus" class="status" role="status"></div></form>
+<div id="pfOut" class="view"></div>`;
     let ts = null;
     const form = document.getElementById('pf');
     const explain = document.getElementById('explain');
@@ -254,9 +251,8 @@ ${cfg.aiEnabled ? `<label class="check"><input type="checkbox" name="explain" id
     };
     form.onsubmit = async (ev) => {
       ev.preventDefault();
-      const fd = new FormData(form);
-      const link = String(fd.get('link') || '').trim(); const text = String(fd.get('text') || '').trim();
-      if (!link && !text) { status('pfStatus', T[lang].postLink + '?', 'err'); return; }
+      const { link, text } = splitPost(String(new FormData(form).get('post') || ''));
+      if (!link && !text) { status('pfStatus', t('postNeed'), 'err'); return; }
       const wantAI = !!(explain && explain.checked);
       const token = wantAI && ts ? ts.token() : null;
       if (wantAI && !token) { status('pfStatus', t('verify'), 'err'); return; }
@@ -271,62 +267,62 @@ ${cfg.aiEnabled ? `<label class="check"><input type="checkbox" name="explain" id
   }
 
   function renderPostResult(r, text) {
-    const out = document.getElementById('pfOut'); const aside = document.getElementById('pfAside');
+    const out = document.getElementById('pfOut');
     const byId = new Map(r.terms.map((g) => [g.id, g]));
-    const marked = text ? `<div class="glass fact" style="gap:14px"><div style="font-size:17px;line-height:1.7;white-space:pre-wrap">${r.segments.map((s) => s.termId ? `<button class="term" type="button" data-w="${s.termId}">${esc(s.text)}</button>` : esc(s.text)).join('')}</div>${r.terms.length ? `<div class="note" style="font-size:12px">${t('tapWord')}</div>` : ''}<div id="meaning" role="status"></div></div>` : '';
-    const words = text ? `<div class="glass fact"><div class="lab">${t('wordsFound')}</div>${r.terms.length ? r.terms.map((g) => `<div class="prow"><i></i><span><b style="color:var(--ink)">${esc((lang === 'hi' && g.term_hi) || g.term)}</b> — ${esc((lang === 'hi' && g.meaning_hi) || g.meaning_en)}</span></div>`).join('') : `<div class="body">${t('noWords')}</div>`}</div>` : '';
-    let ai = '';
-    if (r.explanation) ai = `<div class="glass fact explain"><div class="lab">${t('aiT')}</div><div class="body" style="color:var(--ink);font-size:15px">${esc(r.explanation)}</div><span class="src">${t('aiNote')}</span></div>`;
-    else if (r.aiNote === 'filtered') ai = `<p class="note">${t('aiFiltered')}</p>`;
-    else if (r.aiNote) ai = `<p class="note">${t('aiFail')}</p>`;
-    out.innerHTML = marked + words + ai;
-    out.querySelectorAll('.term').forEach((b) => (b.onclick = () => {
-      const g = byId.get(Number(b.dataset.w));
-      document.getElementById('meaning').innerHTML = `<div class="glass fact" style="border-color:rgba(139,124,255,.4)"><div style="color:#C9C1FF;font-weight:500">${esc((lang === 'hi' && g.term_hi) || g.term)}</div><div class="body" style="color:var(--ink)">${esc((lang === 'hi' && g.meaning_hi) || g.meaning_en)}</div></div>`;
-    }));
     const c = r.creator;
     const who = c
-      ? `<div class="glass fact" style="gap:14px"><div class="who"><div class="av" style="width:44px;height:44px;font-size:18px" aria-hidden="true">${initial(c.name)}</div><div><div style="font-weight:500">${esc(c.name)}</div><div class="note" style="font-size:12px">${esc((factOf(c, 'registration') || {}).short_en || '')}${factOf(c, 'earnings') ? ' · ' + esc(factOf(c, 'earnings').short_en || '') : ''}</div></div></div>${c.is_sample ? `<span class="sample">${t('sample')}</span>` : ''}<a class="btn" href="#creator-${esc(c.slug)}">${t('seeSheet')}</a></div>`
-      : `<div class="glass fact"><div class="lab">${t('noCreator')}</div><div class="body">${t('noCreatorM')}</div>${r.handlesTried.length ? `<a class="btn ghost small" href="#search=${encodeURIComponent('@' + r.handlesTried[0])}">@${esc(r.handlesTried[0])}</a>` : ''}</div>`;
-    aside.innerHTML = who + ask();
+      ? `<div class="glass card"><div class="who"><div class="av s" aria-hidden="true">${initial(c.name)}</div><div><div style="font-weight:500">${esc(c.name)}</div><div class="note">${esc((factOf(c, 'registration') || {}).short_en || '')}</div></div></div><a class="btn" href="#creator-${esc(c.slug)}">${t('seeSheet')}</a></div>`
+      : `<div class="glass card"><h3>${t('noCreator')}</h3><p class="body" style="margin:0">${t('noCreatorM')}</p></div>`;
+    const marked = text ? `<div class="glass card"><div style="font-size:18px;line-height:1.7;white-space:pre-wrap">${r.segments.map((s) => s.termId ? `<button class="term" type="button" data-w="${s.termId}">${esc(s.text)}</button>` : esc(s.text)).join('')}</div><p class="note">${r.terms.length ? t('tapWord') : t('noWords')}</p><div id="meaning" role="status"></div></div>` : '';
+    let ai = '';
+    if (r.explanation) ai = `<div class="glass card meaning"><div class="lab">${t('aiT')}</div><div style="font-size:16px">${esc(r.explanation)}</div><span class="src">${t('aiNote')}</span></div>`;
+    else if (r.aiNote === 'filtered') ai = `<p class="note">${t('aiFiltered')}</p>`;
+    else if (r.aiNote) ai = `<p class="note">${t('aiFail')}</p>`;
+    out.innerHTML = who + marked + ai + ask();
+    out.querySelectorAll('.term').forEach((b) => (b.onclick = () => {
+      const g = byId.get(Number(b.dataset.w));
+      document.getElementById('meaning').innerHTML = `<div class="glass card meaning"><b>${esc((lang === 'hi' && g.term_hi) || g.term)}</b><div class="body" style="color:var(--ink)">${esc((lang === 'hi' && g.meaning_hi) || g.meaning_en)}</div></div>`;
+    }));
   }
 
-  function viewHow(el) {
-    el.innerHTML = `<h1 class="grad2 page-title">${t('navHow')}</h1><p class="lead" style="margin-top:14px">Four facts tell you more than followers do.</p><div class="cards">
-${[['SEBI registration', 'Only registered Investment Advisers and Research Analysts may give stock advice. You can complain about them to SEBI.', 0], ['Paid posts', 'A #ad or paid-partnership tag means a brand paid for that post. The view may still be honest, but money is involved.', 1], ['How they earn', 'Paid groups, courses and referral links pay the creator whether or not their calls work.', 1], ['Past calls', 'Only verified records count. Profit screenshots are easy to fake and usually skip the losses.', 0]].map(([a, b, m]) => `<div class="glass fact${m ? ' money' : ''}"><div class="lab">${a}</div><div class="body" style="font-size:15px;color:var(--ink)">${b}</div></div>`).join('')}</div>
-<h2 style="margin-top:56px">Easy to fake, so don't rely on them</h2><dl class="glass"><dt>Follower count</dt><dd>Popularity does not track skill.</dd><dt>Confident tone</dt><dd>Everyone sounds sure, even when wrong.</dd><dt>Profit screenshots</dt><dd>Easy to edit, and losses are rarely shared.</dd><dt>"Everyone is buying"</dt><dd>Many posts may repeat one source. Group members can be planted.</dd></dl>
-<p class="note" style="margin-top:24px">You can check any registration yourself on <a href="https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognised=yes" target="_blank" rel="noopener noreferrer">SEBI's list of recognised intermediaries</a>, and complain about a registered person on <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener noreferrer">SEBI SCORES</a>.</p>`;
-  }
-
-  async function viewWords(el) {
-    el.innerHTML = `<h1 class="grad2 page-title">${t('navWords')}</h1><p class="lead" style="margin-top:14px">Plain meanings for words you will see in finance posts.</p>${skeleton(1)}`;
+  async function viewLearn(el) {
+    el.innerHTML = `<h1 class="page-title">${t('navLearn')}</h1><p class="lead">${t('learnLead')}</p>
+<div class="glass facts">${t('learn4').map(([a, b], i) => `<div class="fact${i === 1 || i === 2 ? ' money' : ''}"><div class="lab">${a}</div><div class="body" style="color:var(--ink)">${b}</div></div>`).join('')}</div>
+<div class="glass card"><h3>${t('fakeT')}</h3><div class="chips" style="justify-content:flex-start">${t('fake').map((x) => `<span class="chip">${x}</span>`).join('')}</div></div>
+<h2 style="margin-top:20px">${t('wordsT')}</h2><p class="note">${t('wordsTap')}</p><div class="glass facts" id="words">${skeleton(1)}</div>
+<p class="note"><a href="https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognised=yes" target="_blank" rel="noopener noreferrer">${t('checkSebi')}</a></p>`;
+    const box = document.getElementById('words');
     try {
       const terms = await glossary();
-      el.querySelector('.skeleton').outerHTML = `<dl class="glass">${terms.map((g) => `<dt>${esc((lang === 'hi' && g.term_hi) || g.term)}</dt><dd>${esc((lang === 'hi' && g.meaning_hi) || g.meaning_en)}</dd>`).join('')}</dl>`;
-    } catch (e) { el.querySelector('.skeleton').outerHTML = `<p class="status err">${esc(e.message)}</p>`; }
+      box.innerHTML = terms.map((g) => `<details class="acc"><summary>${esc((lang === 'hi' && g.term_hi) || g.term)}</summary><p>${esc((lang === 'hi' && g.meaning_hi) || g.meaning_en)}</p></details>`).join('');
+    } catch (e) { box.innerHTML = `<p class="status err">${esc(e.message)}</p>`; }
   }
 
   function viewAbout(el) {
-    el.innerHTML = `<h1 class="grad2 page-title">${t('navAbout')}</h1><p class="lead" style="margin-top:14px">Creator Check helps beginners see who is behind a stock tip. It shows facts, not ratings, and never tells you what to buy.</p>
-<dl class="glass"><dt>Where facts come from</dt><dd>SEBI's public lists of registered advisers and analysts (synced daily), creators' own public posts and bio links, and PaRRVA for registered people once it opens.</dd><dt>How fresh they are</dt><dd>Every fact shows the date it was last checked and links to its source.</dd><dt>What we never do</dt><dd>Rate creators, recommend stocks, show live prices, or read your chats.</dd><dt>Corrections</dt><dd>Creators and users can <a href="#report">report an error</a>. A moderator checks the official source before anything changes. See the <a href="#corrections-policy">corrections and takedown policy</a>.</dd><dt>Sample creators</dt><dd>Creators marked "Sample" are fictional and only show how a fact sheet looks.</dd></dl>`;
+    el.innerHTML = `<h1 class="page-title">${t('navAbout')}</h1><div class="prose">
+<p>Creator Check helps beginners see who is behind a stock tip. It shows facts, not ratings, and never tells you what to buy.</p>
+<h2>Where facts come from</h2><p>SEBI's public lists of registered advisers and analysts (synced daily), creators' own public posts and bio links, and PaRRVA for registered people once it opens. Every fact shows its source and the date we checked it.</p>
+<h2>What we never do</h2><p>Rate creators, recommend stocks, show live prices, or read your chats.</p>
+<h2>Corrections</h2><p>Anyone can <a href="#report">report an error</a>. We check the official source before anything changes. Read the <a href="#corrections-policy">corrections and takedown policy</a>.</p>
+<h2>Sample creators</h2><p>Creators marked "Sample" are made up. They only show how a fact sheet looks.</p></div>`;
   }
 
   async function viewReport(el, slug) {
-    el.innerHTML = `<a class="back" href="${slug ? '#creator-' + esc(slug) : '#home'}">${t('back')}</a><h1 class="grad2 page-title">${t('repT')}</h1><p class="lead" style="margin:14px 0 24px">${t('repLead')}</p>
-<div class="sheet"><form class="glass formcard" id="rf" enctype="multipart/form-data">
+    el.innerHTML = `${back(slug ? '#creator-' + esc(slug) : '#home')}<h1 class="page-title">${t('repT')}</h1><p class="lead">${t('repLead')}</p>
+<form class="glass formcard" id="rf" enctype="multipart/form-data">
 <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="note" style="margin-bottom:6px">${t('repKind')}</legend>
 <label class="check"><input type="radio" name="kind" value="error" checked> ${t('repErr')}</label><label class="check"><input type="radio" name="kind" value="takedown"> ${t('repTd')}</label></fieldset>
 <label class="field"><span>${t('repCreator')}</span><input name="creatorName" id="rfName" maxlength="200" placeholder="@handle"></label>
-<input type="hidden" name="creator" value="${esc(slug || '')}">
-<label class="field"><span>${t('repFact')}</span><select name="factKind"><option value="registration">${t('k1').slice(4)}</option><option value="paid_posts">${t('k2').slice(4)}</option><option value="earnings">${t('k3').slice(4)}</option><option value="past_calls">${t('k4').slice(4)}</option><option value="other">${t('repOther')}</option></select></label>
+<input type="hidden" name="creator" value="${esc(slug || '')}"><input type="hidden" name="factKind" value="other">
 <label class="field"><span>${t('repMsg')}</span><textarea name="message" required minlength="10" maxlength="3000"></textarea></label>
 <label class="field"><span>${t('repContact')}</span><input name="contact" maxlength="200" autocomplete="email"></label>
 ${(await config()).uploadsEnabled ? `<label class="field"><span>${t('repShot')}</span><input name="screenshot" type="file" accept="image/png,image/jpeg,image/webp"></label>` : ''}
-<label class="check"><input type="checkbox" name="isCreator" value="true"> ${t('repIsCreator')}</label>
+<label class="check" id="rfIsC" hidden><input type="checkbox" name="isCreator" value="true"> ${t('repIsCreator')}</label>
 <div id="rfTs"></div><button class="btn" type="submit">${t('send')}</button><div id="rfStatus" class="status" role="status"></div>
-<p class="note" style="margin:0">See our <a href="#privacy">privacy notice</a> for how we handle what you send.</p></form><aside class="aside">${ask()}</aside></div>`;
+<p class="note">See our <a href="#privacy">privacy notice</a>.</p></form>`;
     if (slug) api('/creators/' + encodeURIComponent(slug)).then((c) => { document.getElementById('rfName').value = c.name; }).catch(() => {});
     const form = document.getElementById('rf');
+    form.querySelectorAll('input[name=kind]').forEach((r) => (r.onchange = () => { document.getElementById('rfIsC').hidden = form.kind.value !== 'takedown'; }));
     let ts; try { ts = await mountTurnstile(document.getElementById('rfTs')); } catch (e) { status('rfStatus', t('error'), 'err'); }
     form.onsubmit = async (ev) => {
       ev.preventDefault();
@@ -341,7 +337,6 @@ ${(await config()).uploadsEnabled ? `<label class="field"><span>${t('repShot')}<
       } catch (e) { status('rfStatus', e.message, 'err'); ts.reset(); btn.disabled = false; }
     };
   }
-
   // ---------- Legal pages (drafts for the site owner to review) ----------
   async function viewLegal(el, which) {
     const { contactEmail } = await config();
@@ -383,13 +378,15 @@ ${(await config()).uploadsEnabled ? `<label class="field"><span>${t('repShot')}<
 <h2>What we never do</h2><p>We never rate creators, accept payment to change a fact sheet, or remove accurate facts in exchange for anything.</p>`],
     };
     const [title, body] = pages[which];
-    el.innerHTML = `<a class="back" href="#home">${t('back')}</a><div class="prose"><h1 class="grad2 page-title">${title}</h1>${lang === 'hi' ? `<p class="note">${t('langNote')}</p>` : ''}${body}<p class="note" style="margin-top:32px">Last updated ${updated}.</p></div>`;
+    el.innerHTML = `${back()}<div class="prose"><h1 class="page-title">${title}</h1>${lang === 'hi' ? `<p class="note">${t('langNote')}</p>` : ''}${body}<p class="note" style="margin-top:32px">Last updated ${updated}.</p></div>`;
   }
 
   // ---------- Router ----------
-  const TITLES = { home: '', 'check-post': 'navPost', 'how-to-read': 'navHow', words: 'navWords', about: 'navAbout' };
+  const TITLES = { home: '', 'check-post': 'navPost', learn: 'navLearn', about: 'navAbout' };
+  const ALIAS = { 'how-to-read': 'learn', words: 'learn' }; // old links still work
   async function render() {
-    const raw = decodeURIComponent(location.hash.slice(1)) || 'home';
+    let raw = decodeURIComponent(location.hash.slice(1)) || 'home';
+    raw = ALIAS[raw] || raw;
     app.innerHTML = '<div class="view"></div>';
     const el = app.firstChild;
     document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
@@ -402,7 +399,7 @@ ${(await config()).uploadsEnabled ? `<label class="field"><span>${t('repShot')}<
     if (raw.startsWith('search=')) return viewSearch(el, raw.slice(7));
     if (raw === 'report' || raw.startsWith('report-')) return viewReport(el, raw.slice(7));
     if (['disclaimer', 'privacy', 'terms', 'corrections-policy'].includes(raw)) return viewLegal(el, raw);
-    const views = { home: viewHome, 'check-post': viewCheckPost, 'how-to-read': viewHow, words: viewWords, about: viewAbout };
+    const views = { home: viewHome, 'check-post': viewCheckPost, learn: viewLearn, about: viewAbout };
     return (views[raw] || viewHome)(el);
   }
 
