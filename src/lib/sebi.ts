@@ -12,6 +12,7 @@ export interface SebiRecord {
 
 export const SEBI_TYPES = { IA: 13, RA: 14 } as const;
 export const SEBI_AJAX_URL = 'https://www.sebi.gov.in/sebiweb/ajax/other/getintmfpiinfo.jsp';
+const SEBI_URLS = [SEBI_AJAX_URL, 'https://sebi.gov.in/sebiweb/ajax/other/getintmfpiinfo.jsp'];
 export const PAGE_SIZE = 25;
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
@@ -68,17 +69,23 @@ export async function fetchSebiPage(type: 'IA' | 'RA', page: number, fetcher: ty
     location: '', exchange: '', affiliate: '', alp: '', language: '2', model: '', esgCategory: '',
     doDirect: String(page), intmIds: '',
   });
-  const res = await fetcher(SEBI_AJAX_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/x-www-form-urlencoded',
-      'User-Agent': 'CreatorCheckBot/1.0 (public register sync)',
-      Accept: 'text/html',
-    },
-    body,
-  });
-  if (!res.ok) throw new Error(`SEBI ${type} page ${page}: HTTP ${res.status}`);
-  return res.text();
+  const errors: string[] = [];
+  for (const url of SEBI_URLS) {
+    const res = await fetcher(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'User-Agent': 'Mozilla/5.0 (compatible; CreatorCheckBot/1.0; public register sync)',
+        Accept: 'text/html,*/*',
+        Referer: `https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=${SEBI_TYPES[type]}`,
+      },
+      body,
+    });
+    if (res.ok) return res.text();
+    const snippet = (await res.text().catch(() => '')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
+    errors.push(`${new URL(url).host} HTTP ${res.status}${res.headers.get('cf-ray') ? ' (cf)' : ''} ${snippet}`);
+  }
+  throw new Error(`SEBI ${type} page ${page}: ${errors.join(' | ')}`);
 }
 
 export function upsertStatements(db: D1Database, records: SebiRecord[]): D1PreparedStatement[] {
